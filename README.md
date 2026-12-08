@@ -1,135 +1,35 @@
-# Turborepo starter
+# SocialSync AI
 
-This Turborepo starter is maintained by the Turborepo core team.
+Automated Instagram post-scheduling web application built to take content planning from draft to scheduled publish with minimal manual work.
 
-## Using this example
+<!-- Repoya arayüzden 1 adet ekran görüntüsü (ör. docs/screenshot.png) ekleyip aşağıdaki satırı aç -->
+<!-- ![SocialSync AI Dashboard](./docs/screenshot.png) -->
 
-Run the following command:
+## What It Does
+- **Automated Scheduling:** Organizes and queues Instagram posts from a single web dashboard instead of managing drafts manually.
+- **Content Workflow:** Streamlines captioning, media organization, and publishing timelines for consistent posting.
+- **Modular Monorepo Architecture:** Keeps the web application and reusable UI components cleanly separated inside a Turborepo workspace.
 
-```sh
-npx create-turbo@latest
-```
+## Tech Stack
+- **Monorepo & Build:** Turborepo
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **Shared Packages:** `@repo/ui` (shared React components), `@repo/typescript-config`, `@repo/eslint-config`
+<!-- Projenin package.json'ında kullandığın veritabanı, auth ve AI/Instagram API kütüphanelerini tek satır olarak buraya ekle -->
 
-## What's inside?
+## Key Technical Decisions
+- **Why Turborepo + TypeScript?** Instead of keeping everything in one messy folder, I structured the app as a typed monorepo so UI components (`@repo/ui`) and configs stay reusable as new modules (like analytics or multi-platform connectors) are added.
+- **Why Next.js?** Keeps frontend UI and backend API routes under one roof, making it much faster to ship and iterate on scheduling workflows without managing two separate deployments from day one.
 
-This Turborepo includes the following packages/apps:
+## Project Structure
+- `apps/web` — Main SocialSync AI Next.js web application
+- `packages/ui` — Shared UI component library
+- `packages/eslint-config` & `packages/typescript-config` — Shared linting and TS configs
 
-### Apps and Packages
+## Running Locally
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+```bash
+# Install dependencies
+npm install
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
+# Start the development server
 npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
